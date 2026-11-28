@@ -287,7 +287,8 @@ function beam(c, ox, oy, ang, spread, len, col, a0){
     { line:'I bought this jacket online. It is too small. Can I exchange it at the Indiranagar store tomorrow?',
       reply:'Yes. Your order is eligible and a medium is available at Indiranagar. Shall I hold it until 7 PM tomorrow?' }
   ];
-  var cur = 2, playing = false;
+  /* Only chip 0 ("Make a phone call") is on the page now; it opens the call form. */
+  var cur = 0, playing = false;
 
   function run(){
     playing = true;
@@ -301,7 +302,12 @@ function beam(c, ox, oy, ang, spread, len, col, a0){
     })(performance.now());
   }
 
+  /* "Make a phone call" (chip 0) opens the real call form (scripts/call-me.js)
+     instead of playing a scene; the other chips close it and play as before. */
+  var CM = function(){ return window.TrufflCallMe; };
+
   document.getElementById('play').addEventListener('click', function(){
+    if (cur === 0 && CM()) { CM().open(); return; }
     if (RM) LINE.textContent = SC[cur].reply; else run();
   });
 
@@ -312,6 +318,8 @@ function beam(c, ox, oy, ang, spread, len, col, a0){
       });
       b.setAttribute('aria-pressed','true');
       cur = +b.dataset.i;
+      if (cur === 0 && CM()) { playing = false; CM().open(); return; }
+      if (CM()) CM().close();
       if (RM) LINE.textContent = SC[cur].reply; else run();
     });
   });
