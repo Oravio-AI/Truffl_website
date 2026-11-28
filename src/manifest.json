@@ -97,6 +97,12 @@
    "after": "\n"
   },
   {
+   "file": "scripts/call-me.js",
+   "open": "<script>",
+   "close": "</script>",
+   "after": "\n"
+  },
+  {
    "file": "scripts/rr-scenes.js",
    "open": "<script>",
    "close": "</script>",
@@ -253,6 +259,12 @@
   {
    "file": "styles/truffl-ambient-blue.css",
    "open": "<style id=\"truffl-ambient-blue\">",
+   "close": "</style>",
+   "after": "\n"
+  },
+  {
+   "file": "styles/truffl-call-me.css",
+   "open": "<style id=\"truffl-call-me\">",
    "close": "</style>",
    "after": "\n"
   }

@@ -1,0 +1,34 @@
+/* "Make a phone call" form inside the homepage interaction card (scripts/call-me.js). */
+#v-home #herocard .callme{margin-top:16px;padding-top:16px;border-top:1px solid #3b66d61f}
+#v-home #herocard .callme[hidden],#v-home #herocard .callme [hidden]{display:none}
+#v-home #herocard .cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#v-home #herocard .cm-field{display:flex;flex-direction:column;gap:6px;font-size:var(--t-label);color:var(--graphite)}
+#v-home #herocard .cm-field b{color:var(--ink);font-weight:600;white-space:nowrap}
+#v-home #herocard .cm-field input,#v-home #herocard .cm-phone{
+  font:inherit;font-size:var(--t-body);color:var(--ink);background:#f8faff;
+  border:1px solid #3b66d626;border-radius:8px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+#v-home #herocard .cm-phone{display:flex;align-items:center;gap:8px;padding:0 0 0 12px}
+#v-home #herocard .cm-phone b{color:var(--graphite);font-weight:400}
+#v-home #herocard .cm-phone input{border:0;background:none;padding:10px 12px 10px 0;min-height:42px;outline:none}
+#v-home #herocard .cm-field input:focus-visible,#v-home #herocard .cm-phone:focus-within{outline:2px solid var(--signal);outline-offset:1px}
+#v-home #herocard .cm-phone input:focus-visible{outline:none}
+#v-home #herocard [data-step="code"] .cm-field{max-width:280px;margin-bottom:12px}
+#v-home #herocard [data-step="code"] .cm-field input{letter-spacing:.3em;font-variant-numeric:tabular-nums}
+#v-home #herocard .cm-consent{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-label);line-height:1.45;color:var(--graphite);margin-bottom:14px;cursor:pointer}
+#v-home #herocard .cm-consent input{margin:2px 0 0;width:16px;height:16px;flex:0 0 auto;accent-color:var(--signal)}
+#v-home #herocard .cm-consent a{color:var(--signal)}
+#v-home #herocard .cm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#v-home #herocard .cm-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#v-home #herocard .cm-primary{
+  font:inherit;font-size:var(--t-label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--signal);color:#fff;border:1px solid var(--signal);border-radius:8px;padding:11px 20px;min-height:44px;cursor:pointer}
+#v-home #herocard .cm-primary:disabled{opacity:.6;cursor:progress}
+#v-home #herocard .cm-link{font:inherit;font-size:var(--t-label);background:none;border:0;padding:6px 0;color:var(--signal);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#v-home #herocard .cm-link:disabled{color:var(--graphite);cursor:default;text-decoration:none}
+#v-home #herocard .cm-msg{margin:10px 0 0;font-size:var(--t-label);color:var(--graphite);min-height:1.4em}
+#v-home #herocard .cm-msg:empty{margin:0;min-height:0}
+#v-home #herocard .cm-msg[data-kind="error"]{color:#b42318}
+@media (max-width:560px){
+  #v-home #herocard .cm-grid{grid-template-columns:1fr}
+  #v-home #herocard .cm-primary{width:100%}
+}

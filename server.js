@@ -43,6 +43,10 @@ app.get('/api/bootstrap', require('./api/bootstrap.js'));
 app.post('/api/pricing/access', require('./api/pricing/access.js'));
 app.get('/api/pricing/models', require('./api/pricing/models.js'));
 app.post('/api/pricing/quotes', require('./api/pricing/quotes.js'));
+app.post('/api/call-me/:step', (req, res) => {
+  req.query = { ...req.query, step: req.params.step };
+  require('./api/call-me/[step].js')(req, res);
+});
 app.post('/api/auth/:kind', (req, res) => {
   req.query = { ...req.query, kind: req.params.kind };
   require('./api/auth/[kind].js')(req, res);
