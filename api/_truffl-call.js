@@ -11,7 +11,7 @@ const API_ORIGIN = (process.env.TRUFFL_API_ORIGIN || AUTH_ORIGIN).replace(/\/+$/
 
 const callReady = () => Boolean(process.env.TRUFFL_API_KEY && process.env.CALL_ME_AGENT_ID);
 
-async function startCall({ to, name, idempotencyKey }) {
+async function startCall({ to, name, verified = false, idempotencyKey }) {
   if (!callReady()) return { ok: false, code: 'not_configured' };
   let resp;
   try {
@@ -27,7 +27,9 @@ async function startCall({ to, name, idempotencyKey }) {
         to,
         variables: {
           caller_name: name,
-          call_source: 'The caller asked for this call on the trufflinnovations.in homepage and confirmed their number with an SMS code.',
+          call_source: verified
+            ? 'The caller asked for this call on the trufflinnovations.in homepage and confirmed their number with an SMS code.'
+            : 'The caller asked for this call on the trufflinnovations.in homepage.',
         },
         reference: 'website-call-me',
       }),

@@ -1,5 +1,8 @@
 // POST /api/call-me/:step  — "Make a phone call" on the homepage.
 //
+// CALL_ME_VERIFY=none (no SMS): 'start' checks the details and limits and has Tara call
+// straight away -> { status: 'calling', callerId }. Otherwise (sms, the default):
+//
 //   step='start'   body: { name, phone, consent, website, elapsedMs, challengeId? }
 //                  Texts a one-time code to the number. `website` is a hidden
 //                  field people never fill; `elapsedMs` is how long the form was
@@ -62,16 +65,19 @@ const REFUSALS = {
   expired: [410, 'This code has expired. Please ask for a new one.'],
   wrong_code: [400, 'That code is not right. Please check the SMS and try again.'],
   locked: [410, 'Too many wrong codes. Please ask for a new one.'],
-  call_failed: [502, 'The code is right, but Tara could not start the call. Please try again in a few minutes or book a demo.'],
+  call_failed: [502, 'Tara could not start the call. Please try again in a few minutes or book a demo.'],
 };
 function refuse(res, code) {
   const [status, message] = REFUSALS[code] || [400, 'Something went wrong. Please try again.'];
   return res.status(status).json({ code, message });
 }
 
+const smsVerification = () => String(process.env.CALL_ME_VERIFY || 'sms').toLowerCase() !== 'none';
+
 async function start(req, res) {
   const body = req.body || {};
-  if (!otpReady() || !callReady()) return refuse(res, 'unavailable');
+  if (!callReady() || (smsVerification() && !otpReady())) return refuse(res, 'unavailable');
+  if (!smsVerification() && body.challengeId) return refuse(res, 'expired');
 
   let name, phone, previous = null;
   if (body.challengeId) {
@@ -90,6 +96,12 @@ async function start(req, res) {
 
   if (!limits.withinHours()) return refuse(res, 'outside_hours');
   if (!limits.takeIp(clientIp(req))) return refuse(res, 'too_many');
+  if (!smsVerification()) {
+    return placeCall(res, {
+      id: crypto.randomUUID(), phone, name, verified: false,
+      ipHash: limits.hash(clientIp(req)), consentAt: new Date().toISOString(),
+    });
+  }
   const blocked = await limits.takeCode(phone);
   if (blocked) return refuse(res, blocked);
 
@@ -126,17 +138,22 @@ async function verify(req, res) {
     return refuse(res, 'wrong_code');
   }
   challenges.delete(id); // a code works once
+  return placeCall(res, { id, phone: c.phone, name: c.name, verified: true, ipHash: c.ipHash, consentAt: c.consentAt });
+}
 
+/** Checks the per-number and daily call limits, asks the platform for the call, records and reports it. */
+async function placeCall(res, c) {
+  const id = c.id;
   if (dialling.has(c.phone)) return refuse(res, 'called_today');
   dialling.add(c.phone);
   try {
     const blocked = await limits.canCall(c.phone);
     if (blocked) return refuse(res, blocked);
-    const call = await startCall({ to: c.phone, name: c.name, idempotencyKey: `website-call-me-${id}` });
+    const call = await startCall({ to: c.phone, name: c.name, verified: c.verified, idempotencyKey: `website-call-me-${id}` });
     const createdAt = new Date().toISOString();
     try {
       await save('call-me', {
-        id, createdAt, name: c.name, phone: c.phone, consentText: CONSENT_TEXT, consentAt: c.consentAt,
+        id, createdAt, name: c.name, phone: c.phone, verifiedBySms: c.verified, consentText: CONSENT_TEXT, consentAt: c.consentAt,
         ipHash: c.ipHash, callId: call.callId || null, status: call.ok ? 'calling' : 'call_failed', error: call.ok ? null : call.code,
       });
     } catch (err) {

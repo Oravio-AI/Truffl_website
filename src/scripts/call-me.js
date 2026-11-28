@@ -9,7 +9,7 @@
   var msg = f.querySelector('.cm-msg');
   var resendBtn = f.querySelector('[data-action="resend"]');
   var openedAt = 0, challenge = null, step = 'details', busy = false, timer = null;
-  var INTRO = 'Get a call from Tara, our AI agent. We’ll text you a code to confirm your number.';
+  var INTRO = 'Get a call from Tara, our AI agent. Enter your name and mobile number.';
 
   function show(s){
     step = s;
@@ -41,6 +41,14 @@
   }
   function fail(d){ say(d.message || 'Something went wrong. Please try again.', 'error'); }
 
+  function calling(d){
+    challenge = null; clearInterval(timer);
+    f.hidden = true; show('details');
+    var from = d.callerId ? ' from ' + d.callerId : '';
+    line.textContent = 'Tara is calling you now' + from + '. Please pick up.';
+    say('');
+  }
+
   function codeSent(d){
     challenge = d.challengeId;
     f.querySelector('[data-masked]').textContent = d.maskedPhone || 'your number';
@@ -59,9 +67,14 @@
     if (name.length < 2){ say('Please enter your name.', 'error'); f.elements.name.focus(); return; }
     if (!/^[6-9]\d{9}$/.test(phone)){ say('Please enter a 10-digit Indian mobile number.', 'error'); f.elements.phone.focus(); return; }
     if (!f.elements.consent.checked){ say('Please tick the box to agree to the call.', 'error'); f.elements.consent.focus(); return; }
-    setBusy(true); say('Sending code…');
+    setBusy(true); say('Starting the call…');
     post('start', { name: name, phone: phone, consent: true, website: f.elements.website.value, elapsedMs: Date.now() - openedAt })
-      .then(function(r){ setBusy(false); if (r.ok) codeSent(r.data); else fail(r.data); });
+      .then(function(r){
+        setBusy(false);
+        if (!r.ok) return fail(r.data);
+        // With SMS verification on, the server texts a code first; without it Tara is already calling.
+        if (r.data.status === 'calling') calling(r.data); else codeSent(r.data);
+      });
   }
 
   function confirm(){
@@ -70,14 +83,7 @@
     setBusy(true); say('Checking…');
     post('verify', { challengeId: challenge, code: code }).then(function(r){
       setBusy(false);
-      if (r.ok){
-        challenge = null; clearInterval(timer);
-        f.hidden = true; show('details');
-        var from = r.data.callerId ? ' from ' + r.data.callerId : '';
-        line.textContent = 'Tara is calling you now' + from + '. Please pick up.';
-        say('');
-        return;
-      }
+      if (r.ok) return calling(r.data);
       fail(r.data);
       if (r.data.code === 'expired' || r.data.code === 'locked'){ challenge = null; resendBtn.disabled = true; show('details'); }
     });
