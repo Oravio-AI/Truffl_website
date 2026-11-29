@@ -3,7 +3,7 @@
 //
 // Per visitor (IP):   CALL_ME_CODES_PER_IP_HOUR codes an hour          (default 5)
 // Per number, a day:  CALL_ME_CODES_PER_PHONE_DAY codes               (default 3)
-//                     1 call; a number Tara has called today is refused
+//                     CALL_ME_CALLS_PER_PHONE_DAY calls            (default 1)
 //                     30 s between two codes to the same number
 // Whole site, a day:  CALL_ME_CODES_PER_DAY codes                      (default 100)
 //                     CALL_ME_CALLS_PER_DAY calls                      (default 40)
@@ -68,7 +68,7 @@ function takeCode(phone, now = Date.now()) {
     const day = await ledger(now);
     const key = hash(phone);
     const p = day.phones[key] || { codes: 0, calls: 0, lastCodeAt: 0 };
-    if (p.calls >= 1) return 'called_today';
+    if (p.calls >= num('CALL_ME_CALLS_PER_PHONE_DAY', 1)) return 'called_today';
     if (now - p.lastCodeAt < RESEND_GAP_MS) return 'too_soon';
     if (p.codes >= num('CALL_ME_CODES_PER_PHONE_DAY', 3)) return 'phone_codes';
     if (day.codes >= num('CALL_ME_CODES_PER_DAY', 100)) return 'site_codes';
@@ -85,7 +85,7 @@ function canCall(phone, now = Date.now()) {
   return serial(async () => {
     const day = await ledger(now);
     const p = day.phones[hash(phone)];
-    if (p && p.calls >= 1) return 'called_today';
+    if (p && p.calls >= num('CALL_ME_CALLS_PER_PHONE_DAY', 1)) return 'called_today';
     if (day.calls >= num('CALL_ME_CALLS_PER_DAY', 40)) return 'site_calls';
     return null;
   });
