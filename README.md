@@ -140,3 +140,9 @@ Opens at http://localhost:3000 — the same routing Vercel uses in production. T
 - Backend behavior: edit the relevant file in `api/`.
 - Rate card changes: edit `api/pricing/models.js` (the math in `api/pricing/quotes.js` reads from it automatically).
 - Commit and push — Vercel redeploys on every push once step 3 above is done.
+
+### Public support intake
+
+Visitors can open `/support` without an account. The platform serves the same form under its own domain. Both send to the website's `POST /api/support`, which delivers tickets to Ayushi at as@trufflinnovations.in using the configured Resend sender. The provider's acceptance enables the visitor receipt. Follow up in the support inbox using the TR- reference in the subject. The visitor's reply address is set on the email. Intake has independent origin checks, field validation, volume limits and retry keys. Tickets do not enter the sales lead store. The static form has an email and telephone fallback.
+
+When publishing changes to this shared form, synchronize `support.html` with the platform's `public/support.html`. Release the website endpoint before activating the platform links. To verify, submit a synthetic MCP question, match the displayed reference to the inbox subject and use Reply to confirm the reply address. Keep credentials and customer data out of test tickets.

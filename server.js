@@ -30,6 +30,8 @@ app.use(express.json({ verify: (req, _res, buf) => { req.rawBody = buf; } }));
 app.use(express.urlencoded({ extended: false }));
 
 // ---- wire up the /api handlers exactly as Vercel would ----
+app.all('/api/support', require('./api/support.js'));
+app.get('/support', (_req, res) => res.sendFile(path.join(__dirname, 'support.html')));
 app.post('/api/requests', require('./api/requests.js'));
 // Static path first: /api/requests/approve must not be read as an :id.
 app.all('/api/requests/approve', require('./api/requests/approve.js'));
