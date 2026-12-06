@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/support", "destination": "/support.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
