@@ -46,9 +46,12 @@
 #v-home .concept-note p{margin:8px 0 0}
 #v-home .concept-diagram{top:16px;right:2%;width:350px}
 #v-home .concept-diagram>.concept-label{position:absolute;top:53px;left:30px}
-#v-home .concept-avatar{position:absolute;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:20px;font-size:15px}
-#v-home .concept-avatar.rad{top:0;left:5px;background:#ffd4b8;border:2px solid #de873b;color:#5a3929}
-#v-home .concept-avatar.brie{left:85px;bottom:-42px;background:#a5f3e8;border:2px solid #15a998;color:#1e4a4c}
+#v-home .concept-avatar{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 7px;border-radius:20px;font-size:14px}
+#v-home .concept-avatar::before{content:"";display:block;flex:none;width:24px;height:24px;border-radius:50%;background-image:url('/assets/approved-hero-reference.png');background-size:1534px 1025px}
+#v-home .concept-avatar.rad{top:0;left:24px;background:#ffd4b8;border:2px solid #de873b;color:#5a3929}
+#v-home .concept-avatar.rad::before{background-position:-1183px -424px}
+#v-home .concept-avatar.brie{left:93px;bottom:-42px;background:#a5f3e8;border:2px solid #15a998;color:#1e4a4c}
+#v-home .concept-avatar.brie::before{background-position:-1253px -789px}
 #v-home .concept-flow{display:flex;margin-top:102px;height:248px;background:#fff;border:11px solid #f4f5f6;border-radius:20px;box-shadow:0 7px 28px #203b7815;overflow:hidden}
 #v-home .concept-lanes{width:56px;display:grid;grid-template-rows:repeat(3,1fr);background:#e7e8eb;color:#69727a;font-size:10px;writing-mode:vertical-rl;transform:none}
 #v-home .concept-lanes span{display:grid;place-items:center;border-bottom:1px solid #d5d7dc;transform:rotate(180deg)}
