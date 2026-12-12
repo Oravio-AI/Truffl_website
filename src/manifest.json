@@ -267,6 +267,18 @@
    "open": "<style id=\"truffl-call-me\">",
    "close": "</style>",
    "after": "\n"
+  },
+  {
+   "file": "styles/truffl-concept-hero.css",
+   "open": "<style id=\"truffl-concept-hero\">",
+   "close": "</style>",
+   "after": "\n"
+  },
+  {
+   "file": "scripts/hero-demo.js",
+   "open": "<script id=\"truffl-hero-demo\">",
+   "close": "</script>",
+   "after": "\n"
   }
  ]
 }

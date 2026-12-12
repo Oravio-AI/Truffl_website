@@ -49,6 +49,9 @@
   if(path==='/activate-account'||path==='/reset-password')body=heading(path==='/activate-account'?'Activate your workspace.':'Create a new password.','We couldn’t verify this link right now. Please try again in a moment.')+form('verify-token','','Try again')+'<p class="auth-bottom">'+link(LOGIN_URL,'Back to login')+'</p>';
   card.innerHTML=body;
   const f=card.querySelector('form');if(f&&formCache[f.dataset.authForm])for(const [k,v]of Object.entries(formCache[f.dataset.authForm]))if(f.elements[k])f.elements[k].value=v;
+  if(path==='/contact'&&f?.elements.email&&!f.elements.email.value){
+   try{const leadEmail=sessionStorage.getItem('truffl_demo_email');if(leadEmail)f.elements.email.value=leadEmail;sessionStorage.removeItem('truffl_demo_email');}catch{}
+  }
   focusHeading();if(path==='/contact/submitted')schedule();
  }
  function show(path){if(CREDENTIAL.includes(path)){location.assign(LOGIN_URL);return;}rememberForm();if(!dialog.open){opener=document.activeElement;returnURL=paths.includes(location.pathname)||location.pathname.startsWith('/contact')?'/':location.pathname+location.search+location.hash;}window.trufflCloseMobileMenu?.();if(!dialog.open){dialog.showModal();document.body.classList.add('auth-modal-open');}render(path==='/request-received'?'/request-access/received':path);dialog.scrollTop=0;}

@@ -248,7 +248,9 @@ function beam(c, ox, oy, ang, spread, len, col, a0){
 
 /* ============================ HERO PULSE OVERLAY ============================ */
 (function(){
-  var cv = document.getElementById('burst'), ctx = cv.getContext('2d');
+  var cv = document.getElementById('burst');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
   var stage = document.getElementById('stage'), LINE = document.getElementById('line');
   var W = 0, H = 0;
 

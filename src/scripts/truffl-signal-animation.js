@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const home=document.getElementById('v-home'),stage=document.getElementById('stage'),canvas=document.getElementById('signal-field');
- if(!home||!stage||!canvas)return;
+ if(!home||!stage||!canvas||stage.classList.contains('concept-stage'))return;
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const toggle=stage.querySelector('.motion-toggle'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  // A quiet perspective corridor, drawn entirely in the logo's Truffl blue.
