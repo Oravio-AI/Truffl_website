@@ -73,6 +73,10 @@ try { ROUTE_FILES = JSON.parse(fs.readFileSync(path.join(__dirname, 'routes', 'r
 // Paths the client router shows the homepage (or a dialog over it) for.
 const APP_PATHS = new Set(['/login', '/contact', '/contact/submitted', '/request-access', '/request-access/received', '/request-received', '/activate-account', '/invitation-expired', '/invitation-sent', '/forgot-password', '/reset-password', '/reset-expired', '/reset-email-sent', '/reset-complete', '/vision', '/trust', '/platform/evals-studio', '/platform/app-studio', '/service-unavailable']);
 app.use('/routes', (_req, res) => res.status(404).end());
+// Paths Google already shows in search that have no page of their own: send their
+// ranking to a real page instead of letting them turn into 404s.
+const MOVED = { '/careers': '/', '/security': '/' };
+app.get(Object.keys(MOVED), (req, res) => res.redirect(301, MOVED[req.path]));
 app.use(express.static(__dirname, { index: false }));
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ message: 'Not found' });
