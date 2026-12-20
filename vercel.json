@@ -3,13 +3,29 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/support", "destination": "/support.html" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/platform/voice-ai-studio", "destination": "/routes/platform__voice-ai-studio.html" },
+    { "source": "/pricing", "destination": "/routes/pricing.html" },
+    { "source": "/solutions/revenue-recovery", "destination": "/routes/solutions__revenue-recovery.html" },
+    { "source": "/solutions/cx-support", "destination": "/routes/solutions__cx-support.html" },
+    { "source": "/enterprise", "destination": "/routes/enterprise.html" },
+    { "source": "/privacy", "destination": "/routes/privacy.html" },
+    { "source": "/terms", "destination": "/routes/terms.html" },
+    { "source": "/cookies", "destination": "/routes/cookies.html" },
+    { "source": "/refund-policy", "destination": "/routes/refund-policy.html" },
+    { "source": "/delivery-policy", "destination": "/routes/delivery-policy.html" },
+    { "source": "/((?!api/|assets/|favicon\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/assets/generated/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
   ]

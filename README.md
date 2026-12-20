@@ -40,6 +40,14 @@ file in `styles/` or `scripts/`), run `npm run build`, commit `src/` only.
 add an entry for it in `src/manifest.json` next to the other pages, and register it in
 `src/scripts/router.js` (the `V`, `TITLE`, `HASH` and `ROUTE` tables).
 
+**Search (SEO).** `src/seo.json` holds each public route's title, description and sitemap
+priority. The build writes one HTML file per route into `routes/` (its own title, canonical,
+Open Graph tags and JSON-LD, with that page's view already shown), moves inline images over
+32 KB into `assets/generated/` so each page's text sits well inside the first 2 MB Googlebot
+indexes, and generates `sitemap.xml`, `robots.txt` and `llms.txt`. All of these are
+git-ignored build output. To add a page to search, add it to `src/seo.json` as well as the
+router. Set `CANONICAL_HOST=www.trufflinnovations.in` on the server to 301 the bare domain to www.
+
 **Deploying** (Lightsail box): `cd /opt/truffl-website && git pull && npm run build && pm2 restart truffl-website`.
 
 ## Required environment variables (set these in Vercel → Settings → Environment Variables)

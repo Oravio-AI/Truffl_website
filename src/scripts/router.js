@@ -11,6 +11,8 @@
          ent:document.getElementById('v-ent'), vision:document.getElementById('v-vision'), trust:document.getElementById('v-trust')};
   var TITLE={evals:'Evals Studio | Truffl',appstudio:'App Studio | Truffl',notfound:'Page not found | Truffl',unavailable:'Temporarily unavailable | Truffl',privacy:'Privacy Policy | Truffl',terms:'Terms of Service | Truffl',cookies:'Cookie Notice | Truffl',refunds:'Refund & Cancellation Policy | Truffl',delivery:'Digital Delivery Policy | Truffl',pricing:'Pricing calculator | Truffl', auth:'Login | Truffl', platform:'AI Orchestration Platform | Truffl', home:'Truffl', rr:'Revenue Recovery for D2C Commerce | Truffl',
              cx:'Voice CX Support for Retail | Truffl', ent:'Enterprise | Truffl', vision:'Vision | Truffl', trust:'Trust & Security | Truffl'};
+  /* build.js writes the search titles from src/seo.json into the page; they win. */
+  if(window.TRUFFL_TITLES) for(var t in window.TRUFFL_TITLES) TITLE[t]=window.TRUFFL_TITLES[t];
   var HASH={evals:'#/platform/evals-studio',appstudio:'#/platform/app-studio',privacy:'#/privacy',terms:'#/terms',cookies:'#/cookies',refunds:'#/refund-policy',delivery:'#/delivery-policy',pricing:'#/pricing',platform:'#/platform/voice-ai-studio', home:'#/', rr:'#/solutions/revenue-recovery',
             cx:'#/solutions/cx-support', ent:'#/enterprise', vision:'#/vision', trust:'#/trust'};
   var ROUTE={'#/platform/evals-studio':'evals','#/platform/app-studio':'appstudio','#/service-unavailable':'unavailable','#/privacy':'privacy','#/terms':'terms','#/cookies':'cookies','#/refund-policy':'refunds','#/delivery-policy':'delivery','#/pricing':'pricing','#/platform/voice-ai-studio':'platform','#/vision':'vision','#/trust':'trust','':'home','#':'home','#/':'home',

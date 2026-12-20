@@ -55,10 +55,33 @@ app.post('/api/auth/:kind', (req, res) => {
 });
 
 // ---- static site ----
+// Optional: set CANONICAL_HOST=www.trufflinnovations.in to 301 every other host name
+// (e.g. the bare domain) to it, so search engines index one copy of each page.
+const CANONICAL_HOST = process.env.CANONICAL_HOST;
+if (CANONICAL_HOST) {
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api/') || req.hostname === CANONICAL_HOST || /^(localhost|127\.)/.test(req.hostname)) return next();
+    res.redirect(301, 'https://' + CANONICAL_HOST + req.originalUrl);
+  });
+}
+// build.js writes one HTML file per public route (its own title, description,
+// canonical and visible view) and lists them in routes/routes.json.
+let ROUTE_FILES = {};
+try { ROUTE_FILES = JSON.parse(fs.readFileSync(path.join(__dirname, 'routes', 'routes.json'), 'utf8')); } catch (e) {
+  console.warn('routes/routes.json missing: run `npm run build`. Every page will get the homepage head.');
+}
+// Paths the client router shows the homepage (or a dialog over it) for.
+const APP_PATHS = new Set(['/login', '/contact', '/contact/submitted', '/request-access', '/request-access/received', '/request-received', '/activate-account', '/invitation-expired', '/invitation-sent', '/forgot-password', '/reset-password', '/reset-expired', '/reset-email-sent', '/reset-complete', '/vision', '/trust', '/platform/evals-studio', '/platform/app-studio', '/service-unavailable']);
+app.use('/routes', (_req, res) => res.status(404).end());
 app.use(express.static(__dirname, { index: false }));
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ message: 'Not found' });
-  res.sendFile(path.join(__dirname, 'index.html'));
+  const p = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
+  if (ROUTE_FILES[p]) return res.sendFile(path.join(__dirname, ROUTE_FILES[p]));
+  // Unknown paths get a real 404 status (the page still shows the site's 404 view),
+  // so search engines do not index them as copies of the homepage.
+  const status = p === '/' || APP_PATHS.has(p) ? 200 : 404;
+  res.status(status).sendFile(path.join(__dirname, 'index.html'));
 });
 
 const port = process.env.PORT || 3000;

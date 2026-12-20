@@ -1,0 +1,47 @@
+{
+  "origin": "https://www.trufflinnovations.in",
+  "siteName": "Truffl",
+  "alternateNames": ["Truffl Voice AI", "Truffl Voice", "Truffl AI", "Truffl Innovations"],
+  "legalName": "Oravio AI Private Limited",
+  "email": "as@trufflinnovations.in",
+  "telephone": "+91-63614-21009",
+  "sameAs": ["https://build.trufflinnovations.in/", "https://github.com/Oravio-AI"],
+  "summary": "Truffl is a voice AI platform for building AI voice agents that understand context, connect to business systems such as CRM, WhatsApp and telephony, and turn business phone conversations into completed work.",
+  "routes": [
+    {
+      "view": "home", "path": "/", "priority": "1.0",
+      "title": "Truffl Voice AI | AI Voice Agents for Every Business Conversation",
+      "description": "Truffl is a voice AI platform. Build AI voice agents that understand context, connect to your CRM, WhatsApp and telephony, and turn every business call into action."
+    },
+    {
+      "view": "platform", "path": "/platform/voice-ai-studio", "priority": "0.9",
+      "title": "Voice AI Studio: Build, Test and Deploy AI Voice Agents | Truffl",
+      "description": "Truffl Voice AI Studio is where teams build voice agents, connect them to business systems, test them, and review every call in one workspace."
+    },
+    {
+      "view": "pricing", "path": "/pricing", "priority": "0.9",
+      "title": "Pricing | Truffl Voice AI Platform",
+      "description": "Estimate what AI voice agents cost on Truffl. Use the pricing calculator to model call volumes, models and usage for your business."
+    },
+    {
+      "view": "rr", "path": "/solutions/revenue-recovery", "priority": "0.8",
+      "title": "AI Voice Agents for Cart and Revenue Recovery | Truffl",
+      "description": "Truffl voice agents call shoppers who left without buying, find out what stopped the purchase, and move the order forward."
+    },
+    {
+      "view": "cx", "path": "/solutions/cx-support", "priority": "0.8",
+      "title": "AI Voice Support Agents for Retail Customer Service | Truffl",
+      "description": "Truffl voice agents answer retail support calls, handle order and delivery questions, and hand off to your team when a person is needed."
+    },
+    {
+      "view": "ent", "path": "/enterprise", "priority": "0.8",
+      "title": "Enterprise Voice AI | Truffl",
+      "description": "Truffl builds enterprise voice AI systems around how your business works: your workflows, your systems and your compliance requirements."
+    },
+    { "view": "privacy", "path": "/privacy", "priority": "0.3", "title": "Privacy Policy | Truffl", "description": "How Truffl (Oravio AI Private Limited) collects, uses and protects personal data." },
+    { "view": "terms", "path": "/terms", "priority": "0.3", "title": "Terms of Service | Truffl", "description": "The terms that govern use of the Truffl voice AI platform and website." },
+    { "view": "cookies", "path": "/cookies", "priority": "0.2", "title": "Cookie Notice | Truffl", "description": "The cookies the Truffl website uses and how to manage your preferences." },
+    { "view": "refunds", "path": "/refund-policy", "priority": "0.2", "title": "Refund & Cancellation Policy | Truffl", "description": "How refunds and cancellations work for Truffl purchases." },
+    { "view": "delivery", "path": "/delivery-policy", "priority": "0.2", "title": "Digital Delivery Policy | Truffl", "description": "How Truffl delivers digital credits and services after purchase." }
+  ]
+}
