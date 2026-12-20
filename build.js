@@ -62,10 +62,28 @@ const app = {
 };
 const titles = Object.fromEntries(seo.routes.map(r => [r.view, r.title]));
 
+// FAQ entries are read from the view's own <details><summary>…</summary><div>…</div></details>
+// blocks, so the FAQPage schema always matches the text visitors see.
+const plain = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+function faqFor(view) {
+  const start = out.indexOf(`<div id="v-${view}"`);
+  if (start < 0) return [];
+  const chunk = out.slice(start).split(new RegExp(`<div id="v-(?!${view}")`))[0];
+  return [...chunk.matchAll(/<details><summary>([\s\S]*?)<\/summary><div>([\s\S]*?)<\/div><\/details>/g)]
+    .map(m => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain(m[2]) } }));
+}
+
 function headFor(r) {
   const url = seo.origin + (r.path === '/' ? '/' : r.path);
   const page = { '@type': 'WebPage', '@id': url + '#webpage', url, name: r.title, description: r.description, isPartOf: { '@id': site['@id'] }, about: { '@id': org['@id'] }, inLanguage: 'en-IN' };
   const graph = r.view === 'home' ? [org, site, app, page] : [org, page];
+  if (r.type === 'article') {
+    graph.push({ '@type': 'Article', '@id': url + '#article', headline: r.title.replace(/ \| Truffl$/, ''), description: r.description,
+      mainEntityOfPage: { '@id': page['@id'] }, author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] },
+      dateModified: r.modified, datePublished: r.published || r.modified, inLanguage: 'en-IN' });
+  }
+  const faq = faqFor(r.view);
+  if (faq.length) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq, isPartOf: { '@id': page['@id'] } });
   return [
     `<title>${esc(r.title)}</title>`,
     `<meta name="description" content="${esc(r.description)}">`,
@@ -128,7 +146,7 @@ fs.writeFileSync(path.join(ROUTES, 'routes.json'), JSON.stringify(routeMap, null
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  seo.routes.map(r => `  <url><loc>${seo.origin}${r.path}</loc><lastmod>${today}</lastmod><priority>${r.priority}</priority></url>`).join('\n') +
+  seo.routes.map(r => `  <url><loc>${seo.origin}${r.path}</loc><lastmod>${r.modified || today}</lastmod><priority>${r.priority}</priority></url>`).join('\n') +
   '\n</urlset>\n');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${seo.origin}/sitemap.xml\n`);

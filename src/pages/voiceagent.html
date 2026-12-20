@@ -1,0 +1,128 @@
+<div id="v-voiceagent" class="view legal-view utility-view"><!-- @include partials/legal-header.html --><main class="av">
+<header class="av-hero">
+<p class="av-eyebrow">Guide · Updated 21 December 2026</p>
+<h1 tabindex="-1">AI voice agents: what they are, how they work, and how to launch one</h1>
+<p class="av-lead">An AI voice agent is software that holds a real phone conversation on behalf of a business. It listens to the caller, understands what they need, looks up the facts in your systems, takes an approved action, and answers out loud, with a person ready to take over when needed.</p>
+<div class="av-answer"><strong>In short</strong><p>AI voice agents answer and make business calls. They combine speech recognition, a language model, your business rules and your tools, so a call ends with work done (an order checked, a delivery confirmed, a ticket raised) rather than a message left. Truffl is a voice AI platform for building, running and reviewing these agents.</p></div>
+<div class="av-ctas"><a class="av-primary" href="/contact">Book a demo</a><a class="av-secondary" href="/platform/voice-ai-studio" data-nav="platform">See the platform</a></div>
+</header>
+
+<nav class="av-toc" aria-label="On this page"><a href="#av-what">What it is</a><a href="#av-how">How it works</a><a href="#av-vs">Vs IVR and people</a><a href="#av-uses">Use cases</a><a href="#av-choose">Choosing a platform</a><a href="#av-truffl">Truffl</a><a href="#av-cost">Cost</a><a href="#av-launch">Launch steps</a><a href="#av-faq">FAQ</a></nav>
+
+<section id="av-what">
+<h2>What is an AI voice agent?</h2>
+<p>An AI voice agent is a conversational system that speaks with people over the phone or another voice channel, in natural language, without a fixed menu. Instead of "press 1 for orders", the caller simply says what they want, and the agent works out the next step.</p>
+<p>What separates a useful voice agent from a talking chatbot is what happens behind the conversation. A production agent is connected to the business: it can find the caller's order, check a policy, see whether an item is in stock, send a link on WhatsApp or hand the call to a colleague with the full context. It works inside rules the business sets, and every call leaves a record of what was said and what was done.</p>
+<p>Businesses use AI voice agents for <strong>inbound calls</strong> (customers calling in with questions or requests) and <strong>outbound calls</strong> (the business calling customers, for example to recover an abandoned cart or confirm a delivery), and often for both from the same platform.</p>
+</section>
+
+<section id="av-how">
+<h2>How an AI voice agent works</h2>
+<p>Every turn of a call goes through the same loop, many times in a single conversation:</p>
+<ol class="av-steps">
+<li><strong>Listen.</strong> Speech-to-text (STT) turns the caller's words into text as they speak, and detects when they have finished or interrupted.</li>
+<li><strong>Understand and decide.</strong> A large language model (LLM) reads the conversation so far, the agent's instructions and the relevant knowledge, then decides what to say or do next.</li>
+<li><strong>Check the rules.</strong> Business policy limits what the agent may offer or promise. For example, it may only quote offers the system returns for this customer, and must check serviceability before promising a delivery date.</li>
+<li><strong>Act.</strong> The agent calls tools connected to your systems: look up an order, check stock, send a checkout link, raise a ticket, book a callback, or transfer to a person.</li>
+<li><strong>Speak.</strong> Text-to-speech (TTS) turns the reply into natural audio in the caller's language.</li>
+<li><strong>Record and review.</strong> The transcript, the actions taken and the outcome are stored against the call, so the team can see what happened and improve the agent.</li>
+</ol>
+<p>The telephony layer (phone numbers, inbound routing and outbound dialling) connects this loop to the phone network. On a good platform each layer can be changed independently. For example, you can switch a voice provider without rebuilding the agent.</p>
+</section>
+
+<section id="av-vs">
+<h2>AI voice agent vs IVR vs human agents</h2>
+<div class="av-scroll"><table>
+<thead><tr><th></th><th>IVR menu</th><th>AI voice agent</th><th>Human agent</th></tr></thead>
+<tbody>
+<tr><th>How callers speak</th><td>Keypad or fixed phrases</td><td>Natural speech, any order</td><td>Natural speech</td></tr>
+<tr><th>Can take action in systems</th><td>Only pre-built flows</td><td>Yes, through approved tools</td><td>Yes</td></tr>
+<tr><th>Availability</th><td>Always on</td><td>Always on, many calls at once</td><td>Shift hours, one call each</td></tr>
+<tr><th>Handles the unexpected</th><td>No</td><td>Within its rules, then hands off</td><td>Yes</td></tr>
+<tr><th>Consistency</th><td>Fixed</td><td>Follows the same policy on every call</td><td>Varies by person</td></tr>
+<tr><th>Best for</th><td>Simple routing</td><td>High-volume, repeatable conversations</td><td>Exceptions, disputes, sensitive cases</td></tr>
+</tbody></table></div>
+<p>The strongest setups combine the two: the AI voice agent resolves routine calls and passes exceptions to people with the full story, so nobody has to repeat themselves.</p>
+</section>
+
+<section id="av-uses">
+<h2>What businesses use AI voice agents for</h2>
+<div class="av-grid">
+<article><h3>Cart and revenue recovery</h3><p>Call shoppers who left a checkout, find out what stopped the purchase (often delivery certainty, not price) and move the order forward. <a href="/solutions/revenue-recovery" data-nav="rr">Revenue recovery with Truffl</a></p></article>
+<article><h3>Customer support</h3><p>Answer order, delivery, exchange and return questions using the customer's real transaction and your policies, and escalate exceptions. <a href="/solutions/cx-support" data-nav="cx">Retail support with Truffl</a></p></article>
+<article><h3>Order and delivery confirmation</h3><p>Confirm cash-on-delivery orders, correct addresses before dispatch and update customers on delivery windows.</p></article>
+<article><h3>Payments and renewals</h3><p>Remind customers about renewals, retry failed payments with a secure link, and pause or update subscriptions on request.</p></article>
+<article><h3>Lead intake and follow-up</h3><p>Call new enquiries quickly, capture what they need, and book a callback or a meeting with your team.</p></article>
+<article><h3>Feedback and win-back</h3><p>Run feedback calls after a purchase or a support case, and reach lapsed customers with offers they are eligible for.</p></article>
+</div>
+</section>
+
+<section id="av-choose">
+<h2>How to choose an AI voice agent platform</h2>
+<p>Most demos sound good. The difference shows up in production. Check these before you choose:</p>
+<ul class="av-checks">
+<li><strong>Integrations.</strong> Can it connect to your telephony, CRM, support desk, store and internal APIs, without rebuilding your stack?</li>
+<li><strong>Control.</strong> Can you set what the agent may say, offer and do, and require approval for sensitive actions such as refunds?</li>
+<li><strong>Testing before go-live.</strong> Can you rehearse conversations and replay real calls before an agent reaches customers?</li>
+<li><strong>Visibility after go-live.</strong> Can you see each call's transcript, the steps the agent took and why, and the outcome?</li>
+<li><strong>Human handoff.</strong> Does the agent pass the call, with context, to a person when it should?</li>
+<li><strong>Languages and channels.</strong> Does it speak your customers' languages, and does it work across calls, WhatsApp and web with one set of rules?</li>
+<li><strong>Latency and scale.</strong> How quickly does it reply, and how many calls can run at once for your volumes?</li>
+<li><strong>Pricing you can predict.</strong> Is the per-minute cost broken down into platform, model, speech and carrier charges?</li>
+<li><strong>Data and consent.</strong> How is call data handled, and does it support consent and contact-hour rules for outbound calling?</li>
+</ul>
+</section>
+
+<section id="av-truffl">
+<h2>How Truffl builds AI voice agents</h2>
+<p>Truffl is a voice AI platform that brings the whole lifecycle of an agent into one workspace: build, run and review.</p>
+<div class="av-grid av-grid-3">
+<article><h3>Build</h3><p>Configure the agent's instructions, model, speech providers, knowledge base and tools in <a href="/platform/voice-ai-studio" data-nav="platform">Voice AI Studio</a>. Rehearse conversations in the Test Lab before anything goes live.</p></article>
+<article><h3>Run</h3><p>Agents follow your procedures as controlled playbooks, take only approved actions, and hand off to a person on refusal, dispute or anything outside policy. Calls, WhatsApp and web can share one context and one set of rules.</p></article>
+<article><h3>Review</h3><p>Every call leaves a record of what was said, the steps the agent took and the outcome. Teams evaluate behaviour against defined criteria and improve the next version.</p></article>
+</div>
+<p>For developers, Truffl offers a REST API, SDKs, a CLI and webhooks for calls, turns, tools, transfers and runtime events. Truffl is designed to fit into your existing stack (telephony, CRMs, support systems, APIs and databases) rather than replace it, and teams can migrate an existing voice agent one use case at a time. For larger operations, see <a href="/enterprise" data-nav="ent">Truffl for enterprise</a>.</p>
+</section>
+
+<section id="av-cost">
+<h2>How much does an AI voice agent cost?</h2>
+<p>AI voice agents are usually priced per minute of conversation. The total is made of several parts:</p>
+<ul class="av-checks">
+<li><strong>Platform fee.</strong> What the voice AI platform charges for running the agent.</li>
+<li><strong>Model and speech usage.</strong> The LLM, speech-to-text and text-to-speech providers, metered by use.</li>
+<li><strong>Telephony.</strong> Carrier charges for phone numbers and call minutes, billed by the carrier's increments.</li>
+</ul>
+<p>On Truffl, the platform charge is ₹1 per minute before GST, on top of metered provider usage and carrier costs, billed in INR. Use the <a href="/pricing" data-nav="pricing">Truffl pricing calculator</a> to estimate a full monthly cost for your call volumes.</p>
+</section>
+
+<section id="av-launch">
+<h2>How to launch your first AI voice agent</h2>
+<ol class="av-steps">
+<li><strong>Pick one workflow.</strong> Choose a high-volume, repeatable conversation, such as abandoned carts or delivery questions, rather than everything at once.</li>
+<li><strong>Write the policy, not the script.</strong> Define what the agent may offer, to whom, and what must be checked first. Let the agent handle the wording.</li>
+<li><strong>Connect the systems it needs.</strong> Give it the tools for that workflow only: look up the order, check the policy, send the link, record the outcome.</li>
+<li><strong>Test against real conversations.</strong> Rehearse and replay calls that actually happened, including the awkward ones, before customers hear it.</li>
+<li><strong>Go live on a slice of traffic.</strong> Start with part of your volume, compare results with your current process, and keep a person available for handoffs.</li>
+<li><strong>Review and improve.</strong> Read the outcomes, find where calls failed and why, change one thing, and repeat. Then add the next workflow.</li>
+</ol>
+</section>
+
+<section id="av-faq">
+<h2>Frequently asked questions</h2>
+<div class="av-faq">
+<details><summary>What is the difference between an AI voice agent and a voicebot?</summary><div><p>Older voicebots follow fixed scripts and recognise a limited set of phrases. An AI voice agent uses a language model to understand open-ended speech, and is connected to business systems so it can take action, not only answer questions.</p></div></details>
+<details><summary>Can an AI voice agent make outbound calls?</summary><div><p>Yes. AI voice agents can make outbound calls, for example to recover abandoned carts, confirm orders or remind customers about renewals. Outbound calling should respect the customer's consent and contact hours, and in India it falls under TRAI's rules for commercial communication, so check the requirements for your use case with your compliance team.</p></div></details>
+<details><summary>Do AI voice agents speak Indian languages?</summary><div><p>Modern speech and language models support Hindi and many other Indian languages, and an agent can reply in the language the customer opened with. Which languages work well depends on the speech providers chosen for your agent, so ask Truffl which languages are available for your use case.</p></div></details>
+<details><summary>When does an AI voice agent hand a call to a person?</summary><div><p>You decide. Typical handoff points are a refusal, a dispute, anything outside policy, or a customer asking for a person. A good handoff passes the transcript and context, so the customer does not have to repeat themselves.</p></div></details>
+<details><summary>Do we need to replace our existing systems?</summary><div><p>No. Truffl is designed to work with your existing telephony, CRM, support systems, APIs and databases, and existing prompts, workflows and knowledge bases can be migrated progressively.</p></div></details>
+<details><summary>How long does it take to launch an AI voice agent?</summary><div><p>A focused first workflow can go live in days once its systems and policy are ready. Broader rollouts take longer, because each new workflow should be tested against real conversations before it reaches customers.</p></div></details>
+<details><summary>How much does an AI voice agent cost per minute?</summary><div><p>It depends on the platform fee, the model and speech providers, and the carrier. On Truffl the platform charge is ₹1 per minute before GST, plus metered provider usage and carrier costs.</p></div></details>
+</div>
+</section>
+
+<section class="av-close">
+<h2>Put your first AI voice agent live</h2>
+<p>Bring one workflow your customers already call about. We will help you build it, test it against real conversations and run it.</p>
+<div class="av-ctas"><a class="av-primary" href="/contact">Book a demo</a><a class="av-secondary" href="/pricing" data-nav="pricing">Estimate your cost</a></div>
+</section>
+</main><!-- @include partials/footer.html --></div>

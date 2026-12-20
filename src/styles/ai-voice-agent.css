@@ -1,0 +1,39 @@
+/* The AI voice agent guide (/ai-voice-agent). Scoped to its view. */
+#v-voiceagent .av{max-width:880px;margin:0 auto;padding:72px 24px 96px;color:#17213B;font:400 17px/1.7 var(--font)}
+#v-voiceagent .av-hero{margin-bottom:36px}
+#v-voiceagent .av-eyebrow{color:#3b66d6;font-size:13px;letter-spacing:.04em;margin:0 0 18px}
+#v-voiceagent h1{font:700 clamp(34px,5vw,54px)/1.08 var(--font);letter-spacing:-.035em;margin:0 0 22px;color:#17213B}
+#v-voiceagent .av-lead{font-size:clamp(18px,1.8vw,21px);line-height:1.6;color:#3A4A64;margin:0 0 26px}
+#v-voiceagent .av-answer{background:#F5F8FF;border:1px solid #D7E2FF;border-radius:10px;padding:20px 22px;margin:0 0 28px}
+#v-voiceagent .av-answer strong{display:block;color:#3b66d6;font-size:14px;margin-bottom:6px}
+#v-voiceagent .av-answer p{margin:0;color:#263550}
+#v-voiceagent .av-ctas{display:flex;flex-wrap:wrap;gap:12px}
+#v-voiceagent .av-primary,#v-voiceagent .av-secondary{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 15px var(--font);text-decoration:none}
+#v-voiceagent .av-primary{background:#3b66d6;color:#fff;border:1px solid #3b66d6}
+#v-voiceagent .av-secondary{color:#263550;border:1px solid #B8C2D3;background:#fff}
+#v-voiceagent .av-primary:hover{background:#2f55bd}#v-voiceagent .av-secondary:hover{background:#EEF2FF}
+#v-voiceagent .av-toc{display:flex;flex-wrap:wrap;gap:8px 18px;padding:16px 0;border-top:1px solid #DCE2EC;border-bottom:1px solid #DCE2EC;margin:0 0 48px;font-size:15px}
+#v-voiceagent .av-toc a{color:#3b66d6;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+#v-voiceagent .av-toc a:hover{text-decoration:underline}
+#v-voiceagent section{margin:0 0 56px;scroll-margin-top:24px}
+#v-voiceagent h2{font:700 clamp(26px,3.2vw,34px)/1.15 var(--font);letter-spacing:-.03em;margin:0 0 18px;color:#17213B}
+#v-voiceagent h3{font:700 19px/1.3 var(--font);letter-spacing:-.02em;margin:0 0 8px;color:#17213B}
+#v-voiceagent p{margin:0 0 16px}
+#v-voiceagent main a:not(.av-primary):not(.av-secondary){color:#3b66d6}
+#v-voiceagent .av-steps{counter-reset:s;list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+#v-voiceagent .av-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;background:#fff;border:1px solid #DCE2EC;border-radius:10px}
+#v-voiceagent .av-steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:#3b66d6;color:#fff;font:700 14px/28px var(--font);text-align:center}
+#v-voiceagent .av-checks{padding-left:1.2em;margin:0 0 18px}#v-voiceagent .av-checks li{margin:0 0 10px}
+#v-voiceagent .av-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:0 0 18px}
+#v-voiceagent .av-grid article{background:#fff;border:1px solid #DCE2EC;border-radius:10px;padding:20px}
+#v-voiceagent .av-grid article p{margin:0;font-size:16px;color:#3A4A64}
+#v-voiceagent .av-scroll{overflow-x:auto;margin:0 0 18px}
+#v-voiceagent table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;background:#fff}
+#v-voiceagent th,#v-voiceagent td{padding:12px 14px;border-bottom:1px solid #DCE2EC;text-align:left;vertical-align:top}
+#v-voiceagent thead th{background:#F5F8FF;color:#17213B}#v-voiceagent tbody th{color:#263550;font-weight:600}
+#v-voiceagent .av-faq details{border-bottom:1px solid #DCE2EC}
+#v-voiceagent .av-faq summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:18px;list-style-position:outside}
+#v-voiceagent .av-faq details>div{padding:0 0 12px;color:#3A4A64}
+#v-voiceagent .av-close{background:#F5F8FF;border:1px solid #D7E2FF;border-radius:14px;padding:32px}
+#v-voiceagent :focus-visible{outline:3px solid #3b66d6;outline-offset:3px}
+@media(max-width:600px){#v-voiceagent .av{padding:48px 18px 72px;font-size:16px}#v-voiceagent .av-close{padding:24px}}

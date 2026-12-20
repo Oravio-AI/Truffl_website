@@ -8,6 +8,7 @@
     { "source": "/solutions/revenue-recovery", "destination": "/routes/solutions__revenue-recovery.html" },
     { "source": "/solutions/cx-support", "destination": "/routes/solutions__cx-support.html" },
     { "source": "/enterprise", "destination": "/routes/enterprise.html" },
+    { "source": "/ai-voice-agent", "destination": "/routes/ai-voice-agent.html" },
     { "source": "/privacy", "destination": "/routes/privacy.html" },
     { "source": "/terms", "destination": "/routes/terms.html" },
     { "source": "/cookies", "destination": "/routes/cookies.html" },
