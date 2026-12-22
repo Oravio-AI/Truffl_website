@@ -1,0 +1,107 @@
+{
+  "origin": "https://www.trufflinnovations.in",
+  "siteName": "Truffl",
+  "alternateNames": [
+    "Truffl Voice AI",
+    "Truffl Voice",
+    "Truffl AI",
+    "Truffl Innovations"
+  ],
+  "legalName": "Oravio AI Private Limited",
+  "email": "as@trufflinnovations.in",
+  "telephone": "+91-63614-21009",
+  "sameAs": [
+    "https://www.linkedin.com/company/truffl-labs",
+    "https://build.trufflinnovations.in/",
+    "https://github.com/Oravio-AI"
+  ],
+  "summary": "Truffl is a voice AI platform for building AI voice agents that understand context, connect to business systems such as CRM, WhatsApp and telephony, and turn business phone conversations into completed work.",
+  "routes": [
+    {
+      "view": "home",
+      "path": "/",
+      "priority": "1.0",
+      "title": "Truffl Voice AI | AI Voice Agents for Every Business Conversation",
+      "description": "Truffl is a voice AI platform. Build AI voice agents that understand context, connect to your CRM, WhatsApp and telephony, and turn every business call into action."
+    },
+    {
+      "view": "platform",
+      "path": "/platform/voice-ai-studio",
+      "priority": "0.9",
+      "title": "Voice AI Platform: Build, Test & Deploy AI Voice Agents | Truffl",
+      "description": "Truffl Voice AI Studio is a voice AI platform to build AI voice agents and AI calling agents: prompts, knowledge base, CRM and WhatsApp tools, Test Lab, evals and inbound and outbound calls."
+    },
+    {
+      "view": "pricing",
+      "path": "/pricing",
+      "priority": "0.9",
+      "title": "AI Voice Agent Pricing and Cost Per Minute Calculator | Truffl",
+      "description": "AI voice agent pricing explained: Truffl platform charge of ₹1 per minute before GST plus model, speech and carrier usage. Estimate your voice AI cost with the calculator."
+    },
+    {
+      "view": "rr",
+      "path": "/solutions/revenue-recovery",
+      "priority": "0.8",
+      "title": "AI Cart Recovery Calls: Abandoned Cart Voice Agents | Truffl",
+      "description": "Recover abandoned carts with AI calling agents. Truffl voice agents call shoppers, find out what stopped the purchase, confirm delivery and COD, and move the order forward."
+    },
+    {
+      "view": "cx",
+      "path": "/solutions/cx-support",
+      "priority": "0.8",
+      "title": "AI Customer Support Calls for Retail and E-commerce | Truffl",
+      "description": "AI voice support agents for retail and e-commerce customer service: order status, delivery, returns and exchanges answered on the call, with human handoff when needed."
+    },
+    {
+      "view": "ent",
+      "path": "/enterprise",
+      "priority": "0.8",
+      "title": "Enterprise Voice AI: AI Call Centre Automation | Truffl",
+      "description": "Enterprise voice AI for contact centres and customer operations. AI voice agents for inbound and outbound calls that fit your CRM, telephony, workflows and compliance rules."
+    },
+    {
+      "view": "voiceagent",
+      "path": "/ai-voice-agent",
+      "priority": "0.9",
+      "type": "article",
+      "modified": "2026-12-21",
+      "title": "AI Voice Agents: What They Are, How They Work and How to Launch One | Truffl",
+      "description": "A practical guide to AI voice agents for business calls: how they work, how they compare with IVR and human agents, use cases, cost per minute and how to launch your first one with Truffl."
+    },
+    {
+      "view": "privacy",
+      "path": "/privacy",
+      "priority": "0.3",
+      "title": "Privacy Policy | Truffl",
+      "description": "How Truffl (Oravio AI Private Limited) collects, uses and protects personal data."
+    },
+    {
+      "view": "terms",
+      "path": "/terms",
+      "priority": "0.3",
+      "title": "Terms of Service | Truffl",
+      "description": "The terms that govern use of the Truffl voice AI platform and website."
+    },
+    {
+      "view": "cookies",
+      "path": "/cookies",
+      "priority": "0.2",
+      "title": "Cookie Notice | Truffl",
+      "description": "The cookies the Truffl website uses and how to manage your preferences."
+    },
+    {
+      "view": "refunds",
+      "path": "/refund-policy",
+      "priority": "0.2",
+      "title": "Refund & Cancellation Policy | Truffl",
+      "description": "How refunds and cancellations work for Truffl purchases."
+    },
+    {
+      "view": "delivery",
+      "path": "/delivery-policy",
+      "priority": "0.2",
+      "title": "Digital Delivery Policy | Truffl",
+      "description": "How Truffl delivers digital credits and services after purchase."
+    }
+  ]
+}

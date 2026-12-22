@@ -91,6 +91,10 @@
    "after": "\n\n"
   },
   {
+   "file": "pages/voiceagent.html",
+   "after": "\n"
+  },
+  {
    "file": "scripts/home-scenes.js",
    "open": "<script>",
    "close": "</script>",
@@ -278,6 +282,18 @@
    "file": "scripts/hero-demo.js",
    "open": "<script id=\"truffl-hero-demo\">",
    "close": "</script>",
+   "after": "\n"
+  },
+  {
+   "file": "styles/ai-voice-agent.css",
+   "open": "<style id=\"truffl-ai-voice-agent\">",
+   "close": "</style>",
+   "after": "\n"
+  },
+  {
+   "file": "styles/seo-content.css",
+   "open": "<style id=\"truffl-seo-content\">",
+   "close": "</style>",
    "after": "\n"
   }
  ]

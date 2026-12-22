@@ -1,0 +1,17 @@
+/* Keyword-rich, crawlable content blocks at the end of the product pages. */
+.kw{background:#F5F8FF;border-top:1px solid #DCE5FA;border-bottom:1px solid #DCE5FA;color:#17213B;font:400 17px/1.7 var(--font)}
+.kw-in{max-width:960px;margin:0 auto;padding:72px 24px}
+.kw-eyebrow{color:#3b66d6;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px}
+.kw h2{font:700 clamp(26px,3.2vw,36px)/1.15 var(--font);letter-spacing:-.03em;margin:0 0 18px;color:#17213B}
+.kw p{margin:0 0 16px;color:#33425E}
+.kw a{color:#3b66d6}
+.kw-sub{font:700 20px/1.3 var(--font);letter-spacing:-.02em;margin:36px 0 12px;color:#17213B}
+.kw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:28px 0 8px}
+.kw-grid article{background:#fff;border:1px solid #DCE2EC;border-radius:10px;padding:20px}
+.kw-grid h3{font:700 18px/1.3 var(--font);margin:0 0 8px;color:#17213B}
+.kw-grid p{margin:0;font-size:15.5px;line-height:1.6}
+.kw-faq details{border-bottom:1px solid #D3DBEC}
+.kw-faq summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:17px;color:#17213B}
+.kw-faq details>div{padding:0 0 8px}
+.kw :focus-visible{outline:3px solid #3b66d6;outline-offset:3px}
+@media(max-width:600px){.kw-in{padding:48px 18px}.kw{font-size:16px}}

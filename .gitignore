@@ -6,3 +6,8 @@ node_modules
 index.html
 .data/
 .env.bak-*
+routes/
+assets/generated/
+sitemap.xml
+robots.txt
+llms.txt

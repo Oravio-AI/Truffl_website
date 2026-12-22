@@ -8,14 +8,16 @@
 (function(){
   var V={evals:document.getElementById('v-evals'),appstudio:document.getElementById('v-appstudio'),notfound:document.getElementById('v-notfound'),unavailable:document.getElementById('v-unavailable'),privacy:document.getElementById('v-privacy'),terms:document.getElementById('v-terms'),cookies:document.getElementById('v-cookies'),refunds:document.getElementById('v-refunds'),delivery:document.getElementById('v-delivery'),pricing:document.getElementById('v-pricing'), platform:document.getElementById('v-platform'), home:document.getElementById('v-home'), rr:document.getElementById('v-rr'),
          cx:document.getElementById('v-cx'),
-         ent:document.getElementById('v-ent'), vision:document.getElementById('v-vision'), trust:document.getElementById('v-trust')};
+         ent:document.getElementById('v-ent'), vision:document.getElementById('v-vision'), trust:document.getElementById('v-trust'), voiceagent:document.getElementById('v-voiceagent')};
   var TITLE={evals:'Evals Studio | Truffl',appstudio:'App Studio | Truffl',notfound:'Page not found | Truffl',unavailable:'Temporarily unavailable | Truffl',privacy:'Privacy Policy | Truffl',terms:'Terms of Service | Truffl',cookies:'Cookie Notice | Truffl',refunds:'Refund & Cancellation Policy | Truffl',delivery:'Digital Delivery Policy | Truffl',pricing:'Pricing calculator | Truffl', auth:'Login | Truffl', platform:'AI Orchestration Platform | Truffl', home:'Truffl', rr:'Revenue Recovery for D2C Commerce | Truffl',
-             cx:'Voice CX Support for Retail | Truffl', ent:'Enterprise | Truffl', vision:'Vision | Truffl', trust:'Trust & Security | Truffl'};
+             cx:'Voice CX Support for Retail | Truffl', ent:'Enterprise | Truffl', vision:'Vision | Truffl', trust:'Trust & Security | Truffl', voiceagent:'AI Voice Agents | Truffl'};
+  /* build.js writes the search titles from src/seo.json into the page; they win. */
+  if(window.TRUFFL_TITLES) for(var t in window.TRUFFL_TITLES) TITLE[t]=window.TRUFFL_TITLES[t];
   var HASH={evals:'#/platform/evals-studio',appstudio:'#/platform/app-studio',privacy:'#/privacy',terms:'#/terms',cookies:'#/cookies',refunds:'#/refund-policy',delivery:'#/delivery-policy',pricing:'#/pricing',platform:'#/platform/voice-ai-studio', home:'#/', rr:'#/solutions/revenue-recovery',
-            cx:'#/solutions/cx-support', ent:'#/enterprise', vision:'#/vision', trust:'#/trust'};
+            cx:'#/solutions/cx-support', ent:'#/enterprise', vision:'#/vision', trust:'#/trust', voiceagent:'#/ai-voice-agent'};
   var ROUTE={'#/platform/evals-studio':'evals','#/platform/app-studio':'appstudio','#/service-unavailable':'unavailable','#/privacy':'privacy','#/terms':'terms','#/cookies':'cookies','#/refund-policy':'refunds','#/delivery-policy':'delivery','#/pricing':'pricing','#/platform/voice-ai-studio':'platform','#/vision':'vision','#/trust':'trust','':'home','#':'home','#/':'home',
              '#/solutions/revenue-recovery':'rr',
-             '#/solutions/cx-support':'cx','#/enterprise':'ent'};
+             '#/solutions/cx-support':'cx','#/enterprise':'ent','#/ai-voice-agent':'voiceagent'};
 
   function paint(){
     /* The hidden view measured zero at load, so its canvases must repaint on
@@ -76,6 +78,7 @@
     if(h==='/delivery-policy') return 'delivery';
     if(h==='/pricing') return 'pricing';
     if(h==='/enterprise') return 'ent';
+    if(h==='/ai-voice-agent') return 'voiceagent';
     if(h==='/platform/voice-ai-studio') return 'platform';
     return h==='/' ? 'home' : null;
   }
@@ -86,7 +89,7 @@
      scroll). Nothing here changes how the links look; delete a path from
      BUILT as each page lands. */
   var BUILT={'/privacy':1,'/terms':1,'/cookies':1,'/refund-policy':1,'/delivery-policy':1,'/pricing':1,'/platform/voice-ai-studio':1,'/':1,'/solutions/revenue-recovery':1,
-             '/solutions/cx-support':1,'/enterprise':1};
+             '/solutions/cx-support':1,'/enterprise':1,'/ai-voice-agent':1};
   function unbuilt(e){
     var authLink=e.target && e.target.closest && e.target.closest('a[href]');
     if(authLink && window.trufflAuthPaths && (window.trufflAuthPaths.includes(authLink.getAttribute('href')) || authLink.getAttribute('href')==='/contact')) return false;
