@@ -28,36 +28,36 @@
       "view": "platform",
       "path": "/platform/voice-ai-studio",
       "priority": "0.9",
-      "title": "Voice AI Studio: Build, Test and Deploy AI Voice Agents | Truffl",
-      "description": "Truffl Voice AI Studio is where teams build voice agents, connect them to business systems, test them, and review every call in one workspace."
+      "title": "Voice AI Platform: Build, Test & Deploy AI Voice Agents | Truffl",
+      "description": "Truffl Voice AI Studio is a voice AI platform to build AI voice agents and AI calling agents: prompts, knowledge base, CRM and WhatsApp tools, Test Lab, evals and inbound and outbound calls."
     },
     {
       "view": "pricing",
       "path": "/pricing",
       "priority": "0.9",
-      "title": "Pricing | Truffl Voice AI Platform",
-      "description": "Estimate what AI voice agents cost on Truffl. Use the pricing calculator to model call volumes, models and usage for your business."
+      "title": "AI Voice Agent Pricing and Cost Per Minute Calculator | Truffl",
+      "description": "AI voice agent pricing explained: Truffl platform charge of ₹1 per minute before GST plus model, speech and carrier usage. Estimate your voice AI cost with the calculator."
     },
     {
       "view": "rr",
       "path": "/solutions/revenue-recovery",
       "priority": "0.8",
-      "title": "AI Voice Agents for Cart and Revenue Recovery | Truffl",
-      "description": "Truffl voice agents call shoppers who left without buying, find out what stopped the purchase, and move the order forward."
+      "title": "AI Cart Recovery Calls: Abandoned Cart Voice Agents | Truffl",
+      "description": "Recover abandoned carts with AI calling agents. Truffl voice agents call shoppers, find out what stopped the purchase, confirm delivery and COD, and move the order forward."
     },
     {
       "view": "cx",
       "path": "/solutions/cx-support",
       "priority": "0.8",
-      "title": "AI Voice Support Agents for Retail Customer Service | Truffl",
-      "description": "Truffl voice agents answer retail support calls, handle order and delivery questions, and hand off to your team when a person is needed."
+      "title": "AI Customer Support Calls for Retail and E-commerce | Truffl",
+      "description": "AI voice support agents for retail and e-commerce customer service: order status, delivery, returns and exchanges answered on the call, with human handoff when needed."
     },
     {
       "view": "ent",
       "path": "/enterprise",
       "priority": "0.8",
-      "title": "Enterprise Voice AI | Truffl",
-      "description": "Truffl builds enterprise voice AI systems around how your business works: your workflows, your systems and your compliance requirements."
+      "title": "Enterprise Voice AI: AI Call Centre Automation | Truffl",
+      "description": "Enterprise voice AI for contact centres and customer operations. AI voice agents for inbound and outbound calls that fit your CRM, telephony, workflows and compliance rules."
     },
     {
       "view": "voiceagent",

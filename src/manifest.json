@@ -289,6 +289,12 @@
    "open": "<style id=\"truffl-ai-voice-agent\">",
    "close": "</style>",
    "after": "\n"
+  },
+  {
+   "file": "styles/seo-content.css",
+   "open": "<style id=\"truffl-seo-content\">",
+   "close": "</style>",
+   "after": "\n"
   }
  ]
 }
