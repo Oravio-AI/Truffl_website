@@ -2,7 +2,7 @@
 const { isIP } = require('node:net');
 const { createHash } = require('node:crypto');
 const { sendEmail } = require('./_email');
-const { SITE_ORIGIN, AUTH_ORIGIN } = require('./_config');
+const { SITE_ORIGIN, AUTH_ORIGIN, LIVE_SITE_ORIGINS, LIVE_APP_ORIGINS } = require('./_config');
 
 const categories = new Set([
   'MCP connector',
@@ -13,7 +13,7 @@ const categories = new Set([
   'General support',
 ]);
 const recipients = 'as@trufflinnovations.in';
-const origins = new Set([SITE_ORIGIN, AUTH_ORIGIN]);
+const origins = new Set([SITE_ORIGIN, AUTH_ORIGIN, ...LIVE_SITE_ORIGINS, ...LIVE_APP_ORIGINS]);
 const hour = 60 * 60 * 1000;
 const escape = (value) =>
   value.replace(

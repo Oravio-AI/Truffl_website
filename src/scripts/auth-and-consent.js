@@ -4,7 +4,7 @@
  const POLICY='2026-11-05.1',EMAIL='as@trufflinnovations.in';
  /* Identity lives on the builder app. This site owns acquisition only, so every
     credential route hands off there rather than rendering a local shell. */
- const AUTH_ORIGIN='https://build.trufflinnovations.in',LOGIN_URL=AUTH_ORIGIN+'/login';
+ const AUTH_ORIGIN='https://build.truffl.co.in',LOGIN_URL=AUTH_ORIGIN+'/login';
  const CREDENTIAL=['/login','/activate-account','/reset-password','/forgot-password',
   '/reset-email-sent','/reset-expired','/reset-complete','/invitation-expired','/invitation-sent'];
  const paths=['/login','/request-access','/request-access/received','/request-received','/activate-account','/invitation-expired','/invitation-sent','/forgot-password','/reset-password','/reset-expired','/reset-email-sent','/reset-complete'];
@@ -21,13 +21,17 @@
  function announce(text){live.textContent=text;}
  function focusHeading(){requestAnimationFrame(()=>{const h=card.querySelector('h1');if(h&&dialog.open){h.tabIndex=-1;h.focus({preventScroll:true});}});}
  async function api(path,body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin',signal:controller.signal});const data=await r.json();if(!r.ok)throw {status:r.status,data};return data;}finally{clearTimeout(timer);}}
- const boot=api('/api/bootstrap').then(data=>{config=data;if(data.consent&&(!choice||choice.timestamp<=data.consent.timestamp))choice=data.consent;if(navigator.globalPrivacyControl&&choice)choice.categories.advertising=false;window.trufflAnalytics?.configure(data.analytics?.measurementId,choice?.categories?.analytics===true);banner.hidden=!!choice;return data;}).catch(()=>{banner.hidden=false;return null;});
+ const boot=api('/api/bootstrap').then(data=>{config=data;if(data.consent&&(!choice||choice.timestamp<=data.consent.timestamp))choice=data.consent;if(navigator.globalPrivacyControl&&choice)choice.categories.advertising=false;window.trufflAnalytics?.configure(data.analytics?.measurementId,choice?.categories?.analytics===true,choice?.categories?.advertising===true);banner.hidden=!!choice;return data;}).catch(()=>{banner.hidden=false;return null;});
  window.trufflReady=boot;
  function heading(title,copy){return '<p class="auth-eyebrow">Truffl</p><h1 id="auth-title">'+title+'</h1>'+(copy?'<p class="auth-copy">'+copy+'</p>':'')+'<div id="auth-error" class="auth-error" role="alert" tabindex="-1" hidden></div>';}
  const link=(path,label,primary=false)=>'<a href="'+path+'" class="'+(primary?'auth-primary':'auth-link')+'">'+label+'</a>';
  function field(name,label,type='text',auto='',required=true){return '<div class="auth-field"><label for="uf-'+name+'">'+label+'</label><div class="'+(type==='password'?'auth-password':'')+'"><input id="uf-'+name+'" name="'+name+'" type="'+type+'" autocomplete="'+auto+'" '+(required?'required':'')+' aria-describedby="uf-error-'+name+'">'+(type==='password'?'<button type="button" class="auth-reveal" data-reveal="uf-'+name+'" aria-label="Show password">Show</button>':'')+'</div><small id="uf-error-'+name+'" class="field-error"></small></div>';}
  function form(kind,fields,cta){return '<form class="auth-form" data-auth-form="'+kind+'" novalidate>'+fields+'<button class="auth-primary" type="submit">'+cta+'</button></form>';}
- function contactFields(access){return '<div class="auth-grid">'+field('fullName','Full name','text','name')+field('email','Work email','email','email')+field('company','Company','text','organization')+field('role',access?'Role':'Role (optional)','text','organization-title',access)+'</div><div class="auth-field"><label for="uf-requirement">What do you want to build?</label><select id="uf-requirement" name="requirement" required aria-describedby="uf-error-requirement"><option value="">Select a use case</option>'+['Customer support','Revenue recovery','Voice inside an application','Enterprise voice operations','Technology partnership','Explore the Truffl platform','Something else'].map(t=>'<option>'+t+'</option>').join('')+'</select><small class="field-error" id="uf-error-requirement"></small></div><div class="auth-field"><label for="uf-description">Briefly describe your requirement</label><textarea id="uf-description" name="description" required maxlength="4000" aria-describedby="uf-error-description"></textarea><small class="field-error" id="uf-error-description"></small></div>'+field('phone','Phone number (optional)','tel','tel',false);}
+ function contactFields(access){
+  const identity=field('fullName','Full name','text','name')+field('email','Work email','email','email')+field('company','Company','text','organization');
+  if(!access)return '<div class="auth-grid">'+identity+'</div>';
+  return '<div class="auth-grid">'+identity+field('role','Role','text','organization-title')+'</div><div class="auth-field"><label for="uf-requirement">What do you want to build?</label><select id="uf-requirement" name="requirement" required aria-describedby="uf-error-requirement"><option value="">Select a use case</option>'+['Customer support','Revenue recovery','Voice inside an application','Enterprise voice operations','Technology partnership','Explore the Truffl platform','Something else'].map(t=>'<option>'+t+'</option>').join('')+'</select><small class="field-error" id="uf-error-requirement"></small></div><div class="auth-field"><label for="uf-description">Briefly describe your requirement</label><textarea id="uf-description" name="description" required maxlength="4000" aria-describedby="uf-error-description"></textarea><small class="field-error" id="uf-error-description"></small></div>'+field('phone','Phone number (optional)','tel','tel',false);
+ }
  function stopEmbed(){embedGeneration++;clearTimeout(embedTimer);frame=null;const el=document.getElementById('calendly-embed');if(el)el.replaceChildren();}
  function rememberForm(){const f=card.querySelector('form');if(f&&['contact','access'].includes(f.dataset.authForm))formCache[f.dataset.authForm]=Object.fromEntries(new FormData(f));}
  function render(path){
@@ -36,7 +40,8 @@
   if(path==='/login')body=heading('Enter your Truffl workspace.','Access your agents, interactions, evaluations and workspace settings.')+form('login',field('email','Work email','email','username')+field('password','Password','password','current-password')+link('/forgot-password','Forgot password?'),'Login')+'<p class="auth-bottom">New to Truffl? '+link('/request-access','Request access')+'</p>';
   if(path==='/contact'||path==='/request-access'){
    const access=path==='/request-access',kind=access?'access':'contact';
-   body=heading(access?'Request access to Truffl.':'Talk to us.','Tell us what you want to build. After submitting your details, choose a time to speak with the Truffl team.')+form(kind,contactFields(access),'Continue to scheduling')+(access?'<p class="auth-bottom">Already have access? '+link(LOGIN_URL,'Login')+'</p>':'')+'<p class="auth-bottom">'+link('mailto:'+EMAIL,'Email us instead')+'</p>';
+   const intro=access?'Tell us what you want to build. After submitting your details, choose a time to speak with the Truffl team.':'Share your details, then choose a time to speak with the Truffl team.';
+   body=heading(access?'Request access to Truffl.':'Book a demo.',intro)+form(kind,contactFields(access),'Continue to scheduling')+(access?'<p class="auth-bottom">Already have access? '+link(LOGIN_URL,'Login')+'</p>':'')+'<p class="auth-bottom">'+link('mailto:'+EMAIL,'Email us instead')+'</p>';
   }
   if(path==='/request-access/received')body=heading('Your request is with us.',"We've received your request for Truffl access. If it is a fit for the current platform, we'll contact you at <strong>"+esc(receipt?.email||email)+'</strong> with the next step.')+'<div class="auth-actions"><a href="/" data-nav="home" class="auth-primary">Return home</a>'+link('/contact','Talk to us')+'</div>';
   if(path==='/contact/submitted')body=heading("Let's find a time.",'Thanks, '+esc((receipt?.fullName||'').split(' ')[0])+". We've received your details. Choose a convenient time to speak with us.")+'<p id="scheduler-link" hidden></p><div id="scheduler-status" class="scheduler-status" aria-live="polite"></div><div id="calendly-embed" class="calendly-embed"></div><p class="auth-bottom"><a href="/" data-nav="home">Return home</a></p>';
@@ -61,7 +66,19 @@
  dialog.addEventListener('close',()=>{stopEmbed();document.body.classList.remove('auth-modal-open');card.innerHTML='';if(paths.includes(location.pathname)||location.pathname.startsWith('/contact'))history.replaceState({},'',returnURL||'/');opener?.focus?.();});
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
  function error(message,fields={},contact=false){const box=document.getElementById('auth-error');box.innerHTML=(contact?'<h2>We couldn’t send your request.</h2>':'')+'<p>'+esc(message)+'</p>'+(contact?link('mailto:'+EMAIL,'Email us instead'):'');box.hidden=false;announce(message);box.focus();for(const [k,m]of Object.entries(fields)){const input=document.getElementById('uf-'+k),el=document.getElementById('uf-error-'+k);if(input)input.setAttribute('aria-invalid','true');if(el)el.textContent=m;}const first=Object.keys(fields)[0];if(first)setTimeout(()=>document.getElementById('uf-'+first)?.focus(),100);}
- function validate(data,access){const e={};if(!data.fullName?.trim())e.fullName='Enter your name.';if(!data.email?.trim())e.email='Enter your work email.';else if(!/^\S+@[^\s@]+\.[^\s@]+$/.test(data.email))e.email='Enter a valid email address.';if(!data.company?.trim())e.company='Enter your company name.';if(access&&!data.role?.trim())e.role='Enter your role.';if(!data.requirement)e.requirement='Select what you want to build.';if(!data.description?.trim())e.description='Tell us briefly about your requirement.';if(data.phone&&(!/^[+\d ()-]+$/.test(data.phone)||data.phone.replace(/\D/g,'').length<7||data.phone.replace(/\D/g,'').length>15))e.phone='Enter a valid phone number or leave this field blank.';return e;}
+ function validate(data,access){
+  const errors={};
+  if(!data.fullName?.trim())errors.fullName='Enter your name.';
+  if(!data.email?.trim())errors.email='Enter your work email.';
+  else if(!/^\S+@[^\s@]+\.[^\s@]+$/.test(data.email))errors.email='Enter a valid email address.';
+  if(!data.company?.trim())errors.company='Enter your company name.';
+  if(!access)return errors;
+  if(!data.role?.trim())errors.role='Enter your role.';
+  if(!data.requirement)errors.requirement='Select what you want to build.';
+  if(!data.description?.trim())errors.description='Tell us briefly about your requirement.';
+  if(data.phone&&(!/^[+\d ()-]+$/.test(data.phone)||data.phone.replace(/\D/g,'').length<7||data.phone.replace(/\D/g,'').length>15))errors.phone='Enter a valid phone number or leave this field blank.';
+  return errors;
+ }
  const attribution={};const initialQuery=new URLSearchParams(location.search);for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'])if(initialQuery.has(k))attribution[k]=initialQuery.get(k).slice(0,300);try{if(document.referrer){const ref=new URL(document.referrer);attribution.referral=ref.origin+ref.pathname;}}catch{}
  card.addEventListener('input',e=>{const f=e.target.closest('form[data-auth-form]');if(!f||f.dataset.analyticsStarted)return;if(!['contact','access'].includes(f.dataset.authForm))return;f.dataset.analyticsStarted='1';window.trufflAnalytics?.event('lead_form_start');});
  card.addEventListener('submit',async e=>{
@@ -109,9 +126,10 @@
   // Withdrawal takes effect immediately, even if the server cannot record it yet.
   if(!categories.functional){stopEmbed();document.getElementById('calendly-widget-script')?.remove();}
   if(!categories.analytics)window.trufflAnalytics?.configure(config?.analytics?.measurementId,false);
+  else if(!categories.advertising&&choice?.categories?.analytics===true)window.trufflAnalytics?.configure(config?.analytics?.measurementId,true,false);
   choice={id:crypto.randomUUID(),version:POLICY,categories:defaults(),timestamp:Date.now()};try{localStorage.setItem('truffl_privacy_choice',JSON.stringify(choice));}catch{}
   document.querySelectorAll('[data-consent-action],[data-save-prefs]').forEach(b=>b.disabled=true);
-  try{await boot;choice=await api('/api/consent',{policyVersion:POLICY,categories,gpc:navigator.globalPrivacyControl===true});try{localStorage.setItem('truffl_privacy_choice',JSON.stringify(choice));}catch{}window.trufflAnalytics?.configure(config?.analytics?.measurementId,choice?.categories?.analytics===true);banner.hidden=true;if(prefs.open)prefs.close();announce('Your privacy choices have been saved.');}
+  try{await boot;choice=await api('/api/consent',{policyVersion:POLICY,categories,gpc:navigator.globalPrivacyControl===true});try{localStorage.setItem('truffl_privacy_choice',JSON.stringify(choice));}catch{}window.trufflAnalytics?.configure(config?.analytics?.measurementId,choice?.categories?.analytics===true,choice?.categories?.advertising===true);banner.hidden=true;if(prefs.open)prefs.close();announce('Your privacy choices have been saved.');}
   catch{choice.categories={necessary:true,analytics:false,functional:false,advertising:false};try{localStorage.setItem('truffl_privacy_choice',JSON.stringify(choice));}catch{}const box=prefs.open?prefs.querySelector('.cookie-error'):banner.querySelector('.cookie-error');box.hidden=false;box.textContent='Optional technologies remain off. We couldn’t record your choices right now. Please try again.';box.focus();}
   finally{document.querySelectorAll('[data-consent-action],[data-save-prefs]').forEach(b=>b.disabled=false);if(current==='/contact/submitted'&&dialog.open)schedule();}
  }
