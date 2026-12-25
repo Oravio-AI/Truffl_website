@@ -4,7 +4,7 @@
  const POLICY='2026-11-05.1',EMAIL='as@trufflinnovations.in';
  /* Identity lives on the builder app. This site owns acquisition only, so every
     credential route hands off there rather than rendering a local shell. */
- const AUTH_ORIGIN='https://build.trufflinnovations.in',LOGIN_URL=AUTH_ORIGIN+'/login';
+ const AUTH_ORIGIN='https://build.truffl.co.in',LOGIN_URL=AUTH_ORIGIN+'/login';
  const CREDENTIAL=['/login','/activate-account','/reset-password','/forgot-password',
   '/reset-email-sent','/reset-expired','/reset-complete','/invitation-expired','/invitation-sent'];
  const paths=['/login','/request-access','/request-access/received','/request-received','/activate-account','/invitation-expired','/invitation-sent','/forgot-password','/reset-password','/reset-expired','/reset-email-sent','/reset-complete'];

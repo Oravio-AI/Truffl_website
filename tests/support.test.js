@@ -62,6 +62,15 @@ test('both sites can submit to the support inbox with a stable receipt and escap
     false,
   );
 });
+test('the form works from every live address of the website and the app', async () => {
+  const handler = createSupportHandler(async () => ({ sent: true }));
+  for (const host of ['truffl.co.in', 'www.truffl.co.in', 'trufflinnovations.in', 'www.trufflinnovations.in', 'build.truffl.co.in', 'build.trufflinnovations.in']) {
+    const response = await call(handler, {}, 'OPTIONS', { ...headers, origin: `https://${host}` });
+    assert.equal(response.code, 204, host);
+  }
+  for (const origin of ['http://truffl.co.in', 'https://truffl.co.in.example', 'https://x.truffl.co.in'])
+    assert.equal((await call(handler, {}, 'OPTIONS', { ...headers, origin })).code, 403, origin);
+});
 test('invalid requests, disallowed origins and preflight never send mail', async () => {
   const handler = createSupportHandler(() =>
     assert.fail('unexpected delivery'),

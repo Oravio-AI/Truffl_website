@@ -2,12 +2,18 @@
 // Identity lives entirely on the builder app; this marketing site never holds
 // passwords or sessions. See README "Customer journeys".
 const AUTH_ORIGIN = (process.env.TRUFFL_AUTH_ORIGIN || 'https://build.trufflinnovations.in').replace(/\/+$/, '');
-const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://trufflinnovations.in').replace(/\/+$/, '');
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://truffl.co.in').replace(/\/+$/, '');
+// Every address the live website and the builder app answer at. truffl.co.in is the
+// main one; trufflinnovations.in keeps working.
+const LIVE_SITE_ORIGINS = ['truffl.co.in', 'trufflinnovations.in'].flatMap((d) => [`https://${d}`, `https://www.${d}`]);
+const LIVE_APP_ORIGINS = ['https://build.truffl.co.in', 'https://build.trufflinnovations.in'];
 const NOTIFY_TO = process.env.NOTIFY_EMAIL || 'as@trufflinnovations.in';
 
 module.exports = {
   AUTH_ORIGIN,
   SITE_ORIGIN,
+  LIVE_SITE_ORIGINS,
+  LIVE_APP_ORIGINS,
   NOTIFY_TO,
   loginURL: () => `${AUTH_ORIGIN}/login`,
   // Set CALENDLY_EVENT_URL to the scheduling link, e.g.

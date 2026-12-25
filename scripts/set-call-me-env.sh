@@ -54,4 +54,4 @@ console.log("Updated .env:", Object.keys(want).join(", "));
 unset TRUFFL_KEY TW_SECRET SET_TWILIO_API_KEY_SECRET 2>/dev/null || true
 
 pm2 restart truffl-website --update-env >/dev/null
-echo "Site restarted. Open https://trufflinnovations.in and try \"Make a phone call\" with your own number."
+echo "Site restarted. Open https://truffl.co.in and try \"Make a phone call\" with your own number."

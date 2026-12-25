@@ -6,7 +6,7 @@
 //
 //   (unset) / off  -> no codes are sent; the endpoint answers "not available".
 //   dev            -> prints the code to the server log. Refused on the live
-//                     site (SITE_ORIGIN = https://trufflinnovations.in).
+//                     site (any LIVE_SITE_ORIGINS address).
 //   msg91          -> MSG91 SendOTP v5 (docs.msg91.com/otp/sendotp, /otp/verify-otp).
 //                     Needs MSG91_AUTHKEY and MSG91_OTP_TEMPLATE_ID: an OTP template
 //                     containing ##OTP##, mapped to a DLT-approved template.
@@ -18,7 +18,7 @@
 // Each provider has: send(phoneE164) -> { ok, ref, reason } and
 // check(phoneE164, ref, code) -> { ok, reason: wrong | expired | locked | unavailable }.
 const crypto = require('crypto');
-const { SITE_ORIGIN } = require('./_config.js');
+const { SITE_ORIGIN, LIVE_SITE_ORIGINS } = require('./_config.js');
 
 const devCodes = new Map(); // ref -> { phone, code, expiresAt }
 
@@ -111,7 +111,7 @@ const PROVIDERS = {
   },
 
   dev: {
-    available: () => !/^https:\/\/(www\.)?trufflinnovations\.in$/.test(SITE_ORIGIN),
+    available: () => !LIVE_SITE_ORIGINS.includes(SITE_ORIGIN),
     async send(phone) {
       const ref = crypto.randomUUID();
       const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');

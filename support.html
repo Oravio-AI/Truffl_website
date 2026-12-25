@@ -8,7 +8,7 @@
       name="description"
       content="Get help with Truffl, your workspace or your MCP connector."
     />
-    <link rel="canonical" href="https://trufflinnovations.in/support" />
+    <link rel="canonical" href="https://truffl.co.in/support" />
     <style>
       [hidden] {
         display: none !important;
@@ -147,11 +147,11 @@
   <body>
     <header>
       <nav aria-label="Site">
-        <a href="https://trufflinnovations.in/"
+        <a href="https://truffl.co.in/"
           ><img
-            src="https://build.trufflinnovations.in/truffl-wordmark.svg"
+            src="https://build.truffl.co.in/truffl-wordmark.svg"
             alt="Truffl home" /></a
-        ><a href="https://build.trufflinnovations.in/docs/mcp"
+        ><a href="https://build.truffl.co.in/docs/mcp"
           >MCP setup guide</a
         >
       </nav>
@@ -261,8 +261,8 @@
         statusText.textContent = 'Submitting…';
         try {
           const response = await fetch(
-            location.hostname === 'build.trufflinnovations.in'
-              ? 'https://trufflinnovations.in/api/support'
+            location.hostname.startsWith('build.')
+              ? 'https://truffl.co.in/api/support'
               : '/api/support',
             {
               method: 'POST',

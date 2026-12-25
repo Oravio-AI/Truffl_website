@@ -28,8 +28,8 @@ async function startCall({ to, name, verified = false, idempotencyKey }) {
         variables: {
           caller_name: name,
           call_source: verified
-            ? 'The caller asked for this call on the trufflinnovations.in homepage and confirmed their number with an SMS code.'
-            : 'The caller asked for this call on the trufflinnovations.in homepage.',
+            ? 'The caller asked for this call on the truffl.co.in homepage and confirmed their number with an SMS code.'
+            : 'The caller asked for this call on the truffl.co.in homepage.',
         },
         reference: 'website-call-me',
       }),
